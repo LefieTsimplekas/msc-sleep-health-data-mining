@@ -1,0 +1,19 @@
+# datasets
+data/*.csv
+
+# outputs
+outputs/
+*.csv
+
+# python cache / env
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# notebooks
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
