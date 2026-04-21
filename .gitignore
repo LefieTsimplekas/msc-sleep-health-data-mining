@@ -1,19 +1,19 @@
-# datasets
-data/*.csv
-
-# outputs
-outputs/
-*.csv
-
-# python cache / env
+# Python cache / environments
 __pycache__/
 *.pyc
 .venv/
 venv/
 
-# notebooks
+# Notebooks
 .ipynb_checkpoints/
 
-# OS
+# OS files
 .DS_Store
 Thumbs.db
+
+# Local data and generated outputs
+data/*.csv
+data/*.xlsx
+outputs/*.csv
+outputs/*.xlsx
+archive/
