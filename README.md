@@ -1,22 +1,32 @@
 # Sleep Health & Lifestyle Data Mining
 
-Portfolio-ready Python project that applies supervised and unsupervised data mining techniques to the **Sleep Health and Lifestyle** dataset. The repository combines **classification**, **clustering**, and **association rule mining** to explore patterns related to sleep disorders and health indicators.
+Academic data mining project developed in the context of the **MSc in Business Analytics and Data Science**. The repository applies a set of core data mining techniques to the **Sleep Health and Lifestyle** dataset, combining predictive modeling, unsupervised learning, and association rule discovery.
 
-## Project Overview
+## Project Context
 
-This project was developed as part of an academic data mining assignment and then reorganized into a cleaner repository structure for portfolio presentation. The work focuses on three complementary tasks:
+This project was completed as part of coursework in data mining and analytics. Its objective is to explore how lifestyle and physiological variables relate to sleep disorder outcomes, and to demonstrate the practical application of different analytical techniques within a single end-to-end workflow.
 
-- predicting sleep disorder categories with classification models
-- identifying behavioral and physiological groupings with clustering
-- discovering interpretable co-occurrence patterns with Apriori association rules
+The analysis focuses on three complementary tasks:
 
-## Methods Used
+- classification of sleep disorder categories
+- clustering of observations based on health and lifestyle features
+- discovery of association rules through Apriori
 
-### 1. Classification
+## Objectives
 
-File: `src/SleepingBreathing_Classification.py`
+- preprocess and structure the dataset for analysis
+- compare multiple classification algorithms for sleep disorder prediction
+- identify natural groupings in the dataset using clustering methods
+- extract interpretable patterns and co-occurrence rules from discretized features
+- present findings in a form suitable for academic reporting and reproducible experimentation
 
-Models compared:
+## Methods
+
+### Classification
+
+Implemented in `src/SleepingBreathing_Classification.py`.
+
+Models evaluated:
 
 - Decision Tree
 - k-Nearest Neighbors
@@ -24,78 +34,80 @@ Models compared:
 - Random Forest
 - AdaBoost
 
-Pipeline features:
+Main steps:
 
-- missing target values filled with `None`
+- missing values in `Sleep Disorder` filled with `None`
 - blood pressure split into `Systolic` and `Diastolic`
-- numerical scaling with `StandardScaler`
-- categorical encoding with `OneHotEncoder`
-- train/test split plus 5-fold stratified cross-validation
-- RandomizedSearchCV tuning for kNN and Random Forest
+- numerical features scaled with `StandardScaler`
+- categorical features encoded with `OneHotEncoder`
+- train/test split and 5-fold stratified cross-validation
+- hyperparameter tuning with `RandomizedSearchCV`
 
-### 2. Clustering
+### Clustering
 
-File: `src/SleepingBreathing_Clustering.py`
+Implemented in `src/SleepingBreathing_Clustering.py`.
 
-Techniques used:
+Methods applied:
 
-- K-Means with elbow and silhouette analysis
-- Hierarchical clustering with Ward linkage and dendrogram
-- DBSCAN with k-distance inspection
+- K-Means
+- Hierarchical Clustering
+- DBSCAN
 
-### 3. Association Rules
+Supporting techniques:
 
-File: `src/SleepingBreathing_Apriori.py`
+- elbow method
+- silhouette analysis
+- dendrogram inspection
+- k-distance graph for DBSCAN parameter selection
+
+### Association Rule Mining
+
+Implemented in `src/SleepingBreathing_Apriori.py`.
 
 Process:
 
-- discretization of continuous variables into interpretable categories
+- discretization of continuous variables into categorical intervals
 - transaction encoding with `mlxtend`
 - frequent itemset generation using Apriori
-- rule filtering using confidence and lift
+- extraction and filtering of rules using support, confidence, and lift
 
-Generated CSV outputs are saved to `outputs/`.
+## Indicative Findings
 
-## Project Structure
+Selected observations from the saved outputs include:
+
+- the age group `56_65` appears strongly associated with `Sleep Apnea` across several positive association rules
+- combinations involving age, heart rate, sleep quality, and daily steps recur in high-lift patterns
+- one of the strongest saved rules is:
+  `Age_group=56_65 -> Sleep Disorder=Sleep Apnea, Stress_cat=Low`
+  with confidence `0.848` and lift `10.578`
+
+These findings are included as indicative examples from the generated outputs and should be interpreted within the scope of the coursework dataset and methodology.
+
+## Repository Structure
 
 ```text
 .
 |-- src/        Python source code
-|-- data/       local dataset files (ignored by git)
-|-- outputs/    generated CSV/XLSX results (ignored by git)
+|-- data/       local dataset files
+|-- outputs/    generated local results
 |-- docs/       reports and exported figures
 ```
 
-## Key Findings
-
-Based on the saved Apriori outputs in `outputs/`:
-
-- age group `56_65` is strongly associated with `Sleep Apnea` in several high-lift rules
-- combinations involving age, heart rate, sleep quality, and steps repeatedly appear in positive sleep-disorder association rules
-- the strongest saved positive rule has lift above `10`, suggesting a notable co-occurrence pattern rather than a random match
-
-Example from the saved results:
-
-- `Age_group=56_65 -> Sleep Disorder=Sleep Apnea, Stress_cat=Low`
-  with confidence `0.848` and lift `10.578`
-
 ## Dataset
 
-Expected file location:
+Expected dataset location:
 
 `data/Sleep_health_and_lifestyle_dataset.csv`
 
-The dataset is intentionally excluded from version control to keep the repository lightweight.
+The dataset is not tracked in the repository.
 
-## Setup
-
-Install dependencies:
+## Installation
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Recommended: create a virtual environment first.
+Recommended virtual environment setup:
 
 Windows PowerShell:
 
@@ -113,7 +125,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Run
+## Usage
+
+Run the analyses with:
 
 ```bash
 python -m src.SleepingBreathing_Classification
@@ -121,13 +135,10 @@ python -m src.SleepingBreathing_Clustering
 python -m src.SleepingBreathing_Apriori
 ```
 
-## Portfolio Notes
+## Documentation
 
-- the repository is organized for readability and reproducibility
-- source code is separated from data, outputs, and documentation
-- generated reports and figures are available in [`docs`](</c:/Users/lefte/Desktop/GitHub Projects/msc-sleep-helath-data-mining/docs>)
-- the code has been updated to use repo-relative paths instead of fragile root-level file assumptions
+Supporting reports and exported figures are available in `docs/`.
 
-## Current Limitation
+## Academic Note
 
-I was able to reorganize and document the repository, but full runtime verification is still pending because the local Python launcher / virtual environment in this machine is currently broken. The project structure and script paths are ready, but recreating the environment before publishing would be a good final step.
+This repository is presented as an academic project from the **MSc in Business Analytics and Data Science** and is intended for educational and portfolio purposes.
